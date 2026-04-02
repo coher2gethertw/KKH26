@@ -1,364 +1,871 @@
+
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>生活黃頁</title>
+<title>COHER — 生活服務黃頁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+TC:wght@300;400&display=swap" rel="stylesheet">
 <style>
+:root {
+  --brown: #A36336;
+  --brown-dark: #7a4a27;
+  --brown-light: #c4845a;
+  --cream: #f5ede3;
+  --cream-dark: #ede0d0;
+  --text: #2a1f14;
+  --text-muted: #7a6552;
+  --white: #fdfaf7;
+}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;background:#f5f5f3;}
-.app{min-height:100vh;}
-.navbar{background:#fff;border-bottom:1px solid #e5e5e3;padding:0 1.25rem;display:flex;align-items:center;gap:0;flex-wrap:wrap;position:sticky;top:0;z-index:50;}
-.nav-brand{font-size:16px;font-weight:600;color:#111;margin-right:1.5rem;padding:.875rem 0;white-space:nowrap;}
-.nav-brand span{color:#185FA5;}
-.nav-tabs{display:flex;}
-.nav-tab{padding:.875rem 1rem;font-size:13px;font-weight:400;color:#666;cursor:pointer;border-bottom:2px solid transparent;border-top:none;border-left:none;border-right:none;background:none;white-space:nowrap;transition:color .15s;font-family:inherit;}
-.nav-tab:hover{color:#111;}
-.nav-tab.active{color:#185FA5;border-bottom:2px solid #185FA5;font-weight:500;}
-.nav-right{margin-left:auto;padding:.75rem 0;}
-.btn-register{font-size:12px;padding:6px 14px;border-radius:8px;border:1px solid #185FA5;background:none;color:#185FA5;cursor:pointer;font-family:inherit;}
-.btn-register:hover{background:#e6f1fb;}
-.filter-bar{background:#fff;border-bottom:1px solid #e5e5e3;padding:.75rem 1.25rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
-.filter-bar select{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #ccc;background:#f9f9f9;color:#111;cursor:pointer;min-width:100px;font-family:inherit;}
-.filter-bar select:disabled{opacity:.4;cursor:not-allowed;}
-.filter-sep{color:#ccc;font-size:16px;}
-.content{padding:1rem 1.25rem;max-width:900px;margin:0 auto;}
-.tab-content{display:none;}
-.tab-content.active{display:block;}
-.results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.875rem;}
-.results-count{font-size:12px;color:#666;}
-.results-count b{color:#111;}
-.friendly-badge-filter{font-size:12px;display:flex;align-items:center;gap:6px;color:#666;cursor:pointer;}
-.card-list{display:flex;flex-direction:column;gap:10px;}
-.biz-card{background:#fff;border:1px solid #e5e5e3;border-radius:12px;padding:1rem 1.25rem;display:flex;gap:12px;align-items:flex-start;transition:border-color .15s;}
-.biz-card:hover{border-color:#bbb;}
-.biz-logo{width:52px;height:52px;border-radius:8px;background:#e6f1fb;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid #e5e5e3;}
-.biz-main{flex:1;min-width:0;}
-.biz-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;}
-.biz-name{font-size:14px;font-weight:600;color:#111;}
-.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;}
-.badge{font-size:10px;padding:2px 7px;border-radius:20px;}
-.badge-friendly{background:#eaf3de;color:#3B6D11;}
-.badge-cat{background:#f1efe8;color:#5F5E5A;}
-.stars{display:flex;align-items:center;gap:3px;font-size:12px;}
-.star-filled{color:#EF9F27;}
-.star-empty{color:#ddd;}
-.star-count{color:#888;font-size:11px;}
-.biz-desc{font-size:12px;color:#666;margin:.4rem 0;line-height:1.6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
-.biz-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:.4rem;}
-.meta-item{font-size:11px;color:#888;display:flex;align-items:center;gap:4px;}
-.meta-dot{width:6px;height:6px;border-radius:50%;background:#1D9E75;display:inline-block;flex-shrink:0;}
-.meta-dot.closed{background:#E24B4A;}
-.biz-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0;}
-.btn-call{font-size:11px;padding:5px 12px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#111;cursor:pointer;white-space:nowrap;font-family:inherit;}
-.btn-call:hover{background:#f5f5f3;}
-.btn-line{font-size:11px;padding:5px 12px;border-radius:8px;border:1px solid #1D9E75;background:#fff;color:#0F6E56;cursor:pointer;white-space:nowrap;font-family:inherit;}
-.btn-line:hover{background:#eaf3de;}
-.pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:1.25rem;padding-bottom:2rem;}
-.page-btn{width:32px;height:32px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#666;cursor:pointer;font-size:12px;font-family:inherit;transition:all .15s;}
-.page-btn.active{background:#185FA5;color:#fff;border-color:#185FA5;}
-.page-btn:hover:not(.active):not(:disabled){background:#f5f5f3;}
-.page-btn:disabled{opacity:.3;cursor:not-allowed;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Noto Serif TC',serif;
+  background:var(--white);
+  color:var(--text);
+  overflow-x:hidden;
+}
 
-/* Modal */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;align-items:center;justify-content:center;padding:1rem;}
-.modal-overlay.open{display:flex;}
-.modal{background:#fff;border-radius:12px;border:1px solid #e5e5e3;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:1.5rem;}
-.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;}
-.modal-title{font-size:15px;font-weight:600;color:#111;}
-.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:#888;line-height:1;}
-.form-group{margin-bottom:1rem;}
-.form-label{font-size:12px;color:#666;margin-bottom:4px;display:block;}
-.form-label span{color:#E24B4A;}
-.form-input{width:100%;font-size:13px;padding:8px 10px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#111;font-family:inherit;}
-.form-input:focus{outline:none;box-shadow:0 0 0 2px #B5D4F4;border-color:#185FA5;}
-.form-select{width:100%;font-size:13px;padding:8px 10px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#111;font-family:inherit;}
-.form-textarea{width:100%;font-size:13px;padding:8px 10px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#111;font-family:inherit;resize:vertical;min-height:80px;}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.form-check{display:flex;align-items:center;gap:8px;font-size:13px;color:#111;cursor:pointer;}
-.form-divider{font-size:11px;color:#888;border-top:1px solid #e5e5e3;padding-top:.875rem;margin-top:.25rem;}
-.btn-submit{width:100%;padding:10px;border-radius:8px;border:none;background:#185FA5;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:.5rem;}
-.btn-submit:hover{background:#0C447C;}
-.success-msg{text-align:center;padding:2rem 1rem;}
-.success-icon{font-size:40px;margin-bottom:12px;}
-.success-title{font-size:15px;font-weight:600;color:#111;margin-bottom:8px;}
-.success-sub{font-size:13px;color:#666;line-height:1.6;}
+/* ── LOADER ── */
+#loader{
+  position:fixed;inset:0;background:var(--brown);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;transition:opacity .8s ease .3s;
+}
+#loader.hide{opacity:0;pointer-events:none;}
+#loader-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,6vw,4rem);
+  color:var(--cream);font-weight:300;letter-spacing:.3em;
+  animation:fadeUp .8s ease forwards;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.5rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  mix-blend-mode:normal;
+  transition:background .4s,padding .4s;
+}
+nav.scrolled{background:rgba(163,99,54,.92);backdrop-filter:blur(8px);padding:1rem 3rem;}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:300;letter-spacing:.25em;
+  color:var(--cream);text-decoration:none;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--cream);text-decoration:none;opacity:.85;
+  transition:opacity .2s;
+}
+.nav-links a:hover{opacity:1;}
+.nav-menu-btn{
+  display:none;background:none;border:none;cursor:pointer;
+  font-family:'Cormorant Garamond',serif;font-size:.8rem;
+  letter-spacing:.2em;color:var(--cream);text-transform:uppercase;
+}
+
+/* ── HERO ── */
+.hero{
+  height:100vh;position:relative;overflow:hidden;
+  background:var(--brown-dark);
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-slides{position:absolute;inset:0;}
+.hero-slide{
+  position:absolute;inset:0;opacity:0;
+  transition:opacity 1.2s ease;
+  background-size:cover;background-position:center;
+}
+.hero-slide.active{opacity:1;}
+.hero-slide:nth-child(1){background:linear-gradient(160deg,#7a4a27 0%,#A36336 40%,#c4845a 100%);}
+.hero-slide:nth-child(2){background:linear-gradient(200deg,#A36336 0%,#7a4a27 60%,#5a3318 100%);}
+.hero-slide:nth-child(3){background:linear-gradient(120deg,#c4845a 0%,#A36336 50%,#7a4a27 100%);}
+.hero-overlay{position:absolute;inset:0;background:rgba(30,15,5,.35);}
+.hero-content{
+  position:relative;z-index:2;text-align:center;color:var(--cream);
+  padding:2rem;
+  animation:fadeUp .8s ease .5s both;
+}
+.hero-en{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,10vw,7rem);
+  font-weight:300;letter-spacing:.15em;line-height:1;
+  display:block;margin-bottom:.5rem;
+}
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(.9rem,2vw,1.2rem);
+  font-weight:300;letter-spacing:.3em;
+  opacity:.8;display:block;margin-bottom:3rem;
+}
+.hero-scroll{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.75rem;letter-spacing:.25em;opacity:.6;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+}
+.hero-scroll-line{
+  width:1px;height:60px;background:var(--cream);opacity:.5;
+  animation:scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine{0%,100%{transform:scaleY(1);opacity:.5}50%{transform:scaleY(.5);opacity:.2}}
+
+/* ── SECTIONS ── */
+section{padding:7rem 0;}
+.section-inner{max-width:1100px;margin:0 auto;padding:0 3rem;}
+
+.section-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--brown);margin-bottom:1rem;display:block;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:300;line-height:1.15;
+  color:var(--text);margin-bottom:2rem;
+}
+.section-title em{font-style:italic;color:var(--brown);}
+.section-body{
+  font-size:.95rem;line-height:2;color:var(--text-muted);
+  max-width:560px;
+}
+
+/* ── ABOUT ── */
+#about{background:var(--cream);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-visual{
+  aspect-ratio:3/4;
+  background:linear-gradient(160deg,var(--brown-light),var(--brown-dark));
+  border-radius:2px;position:relative;overflow:hidden;
+}
+.about-visual::after{
+  content:'COHER';
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;
+  letter-spacing:.4em;color:rgba(245,237,227,.3);
+}
+
+/* ── CAROUSEL (OPTION / APPLY) ── */
+.carousel-section{background:var(--white);}
+.carousel-wrap{position:relative;overflow:hidden;}
+.carousel-track{
+  display:flex;transition:transform .7s cubic-bezier(.4,0,.2,1);
+}
+.carousel-slide{
+  min-width:100%;aspect-ratio:16/7;
+  background:linear-gradient(135deg,var(--brown-dark),var(--brown));
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;flex-shrink:0;
+}
+.carousel-slide:nth-child(2n){background:linear-gradient(135deg,var(--brown),var(--brown-light));}
+.carousel-slide:nth-child(3n){background:linear-gradient(135deg,var(--brown-light),var(--brown-dark));}
+.carousel-slide-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.5rem,4vw,3rem);font-weight:300;
+  color:rgba(245,237,227,.25);letter-spacing:.3em;text-transform:uppercase;
+  pointer-events:none;
+}
+.carousel-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(163,99,54,.7);border:none;
+  width:44px;height:44px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cream);font-size:1.2rem;transition:background .2s;z-index:5;
+}
+.carousel-btn:hover{background:var(--brown);}
+.carousel-btn.prev{left:1.5rem;}
+.carousel-btn.next{right:1.5rem;}
+.carousel-dots{
+  display:flex;justify-content:center;gap:.5rem;padding:1.5rem 0;
+}
+.carousel-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--brown-light);opacity:.4;
+  border:none;cursor:pointer;transition:opacity .2s,transform .2s;padding:0;
+}
+.carousel-dot.active{opacity:1;transform:scale(1.3);}
+
+.cards-below{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;
+  background:var(--cream-dark);margin-top:1.5px;
+}
+.info-card{
+  background:var(--white);padding:2.5rem 2rem;
+  transition:background .2s;
+}
+.info-card:hover{background:var(--cream);}
+.info-card-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--brown);margin-bottom:.75rem;
+}
+.info-card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:300;color:var(--text);
+  margin-bottom:.75rem;
+}
+.info-card-body{font-size:.85rem;line-height:1.8;color:var(--text-muted);}
+
+/* ── YELLOW PAGES (directory) ── */
+#option{background:var(--cream);}
+.dir-nav{
+  display:flex;gap:0;border-bottom:1px solid var(--cream-dark);
+  margin-bottom:3rem;overflow-x:auto;
+}
+.dir-tab{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;letter-spacing:.15em;
+  padding:.75rem 2rem;background:none;border:none;
+  color:var(--text-muted);cursor:pointer;
+  border-bottom:2px solid transparent;white-space:nowrap;
+  transition:color .2s;font-family:'Cormorant Garamond',serif;
+}
+.dir-tab.active{color:var(--brown);border-bottom:2px solid var(--brown);}
+.dir-tab:hover{color:var(--text);}
+
+.filter-row{
+  display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2.5rem;align-items:center;
+}
+.filter-row select{
+  font-family:'Noto Serif TC',serif;
+  font-size:.8rem;padding:.5rem .875rem;
+  border:1px solid var(--cream-dark);border-radius:2px;
+  background:var(--white);color:var(--text);cursor:pointer;
+  min-width:110px;
+}
+.filter-row select:disabled{opacity:.35;}
+
+.biz-grid{display:flex;flex-direction:column;gap:1px;background:var(--cream-dark);}
+.biz-row{
+  background:var(--white);
+  display:grid;grid-template-columns:auto 1fr auto;
+  gap:1.5rem;padding:1.5rem 2rem;align-items:start;
+  transition:background .2s;
+}
+.biz-row:hover{background:var(--cream);}
+.biz-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.75rem;color:var(--brown);letter-spacing:.1em;
+  padding-top:.2rem;min-width:2rem;
+}
+.biz-logo-sm{
+  width:44px;height:44px;flex-shrink:0;
+  background:var(--cream);border:1px solid var(--cream-dark);
+  border-radius:2px;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+}
+.biz-info{display:flex;gap:1rem;align-items:flex-start;}
+.biz-text{flex:1;}
+.biz-name-sm{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:400;color:var(--text);
+  margin-bottom:.25rem;
+}
+.biz-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.4rem;}
+.tag-sm{
+  font-size:.65rem;letter-spacing:.1em;padding:2px 8px;
+  border:1px solid var(--cream-dark);color:var(--text-muted);
+}
+.tag-friendly{border-color:var(--brown-light);color:var(--brown);}
+.biz-desc-sm{font-size:.8rem;line-height:1.7;color:var(--text-muted);}
+.biz-meta-row{
+  display:flex;gap:1rem;flex-wrap:wrap;margin-top:.4rem;
+}
+.meta-sm{font-size:.75rem;color:var(--text-muted);}
+.open-dot{
+  display:inline-block;width:5px;height:5px;
+  border-radius:50%;background:#5a8a5a;margin-right:3px;
+  vertical-align:middle;
+}
+.open-dot.closed{background:#b05a5a;}
+.biz-actions-sm{
+  display:flex;flex-direction:column;gap:.5rem;align-items:flex-end;
+  flex-shrink:0;
+}
+.btn-sm{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.8rem;letter-spacing:.1em;
+  padding:.4rem 1rem;border:1px solid var(--cream-dark);
+  background:none;color:var(--text);cursor:pointer;
+  transition:background .2s,color .2s;white-space:nowrap;
+}
+.btn-sm:hover{background:var(--brown);color:var(--cream);border-color:var(--brown);}
+.btn-line-sm{border-color:var(--brown-light);color:var(--brown);}
+.btn-line-sm:hover{background:var(--brown);color:var(--cream);}
+
+.stars-sm{color:var(--brown);font-size:.75rem;}
+.star-gray{color:var(--cream-dark);}
+
+.dir-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:2rem;flex-wrap:wrap;gap:1rem;
+}
+.dir-count{font-size:.8rem;color:var(--text-muted);}
+.pagination-sm{display:flex;gap:.25rem;}
+.pg-btn{
+  font-family:'Cormorant Garamond',serif;
+  width:32px;height:32px;border:1px solid var(--cream-dark);
+  background:none;color:var(--text-muted);cursor:pointer;
+  font-size:.85rem;transition:all .2s;
+}
+.pg-btn.active{background:var(--brown);color:var(--cream);border-color:var(--brown);}
+.pg-btn:hover:not(.active):not(:disabled){background:var(--cream);}
+.pg-btn:disabled{opacity:.3;cursor:not-allowed;}
+
+.friendly-filter{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.8rem;color:var(--text-muted);cursor:pointer;margin-left:auto;
+}
+
+/* ── APPLY ── */
+#apply{background:var(--brown);color:var(--cream);}
+#apply .section-label{color:var(--cream-dark);}
+#apply .section-title{color:var(--cream);}
+#apply .section-body{color:rgba(245,237,227,.75);}
+.apply-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.apply-form{display:flex;flex-direction:column;gap:1rem;}
+.form-field{display:flex;flex-direction:column;gap:.4rem;}
+.form-field label{font-size:.75rem;letter-spacing:.15em;opacity:.7;}
+.form-field input,.form-field select,.form-field textarea{
+  font-family:'Noto Serif TC',serif;
+  font-size:.85rem;padding:.65rem .875rem;
+  border:1px solid rgba(245,237,227,.25);border-radius:0;
+  background:rgba(245,237,227,.08);color:var(--cream);
+  transition:border-color .2s;
+}
+.form-field input::placeholder,.form-field textarea::placeholder{opacity:.4;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+  outline:none;border-color:rgba(245,237,227,.6);
+}
+.form-field select option{background:var(--brown-dark);color:var(--cream);}
+.form-field textarea{min-height:100px;resize:vertical;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-check-label{
+  display:flex;align-items:center;gap:.6rem;
+  font-size:.8rem;opacity:.8;cursor:pointer;
+}
+.form-divider-line{
+  border:none;border-top:1px solid rgba(245,237,227,.15);
+  margin:.25rem 0;
+}
+.btn-apply{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.9rem;letter-spacing:.25em;text-transform:uppercase;
+  padding:.875rem 2rem;border:1px solid var(--cream);
+  background:none;color:var(--cream);cursor:pointer;
+  margin-top:.5rem;transition:background .2s,color .2s;
+  width:100%;
+}
+.btn-apply:hover{background:var(--cream);color:var(--brown);}
+.apply-info{padding-top:1rem;}
+.apply-info h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:300;margin-bottom:1.5rem;
+  color:var(--cream);
+}
+.apply-info ul{list-style:none;display:flex;flex-direction:column;gap:.875rem;}
+.apply-info li{
+  font-size:.85rem;line-height:1.7;
+  color:rgba(245,237,227,.7);
+  padding-left:1.5rem;position:relative;
+}
+.apply-info li::before{
+  content:'—';position:absolute;left:0;color:var(--cream-dark);
+}
+#apply-success{
+  display:none;text-align:center;padding:3rem;
+}
+#apply-success .success-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:300;letter-spacing:.2em;
+  margin-bottom:1rem;
+}
+
+/* ── FAQ ── */
+#faq{background:var(--cream);}
+.faq-list{display:flex;flex-direction:column;gap:0;max-width:720px;}
+.faq-item{border-bottom:1px solid var(--cream-dark);}
+.faq-q{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-weight:400;
+  padding:1.25rem 0;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  color:var(--text);transition:color .2s;
+}
+.faq-q:hover{color:var(--brown);}
+.faq-icon{
+  font-size:1.2rem;color:var(--brown);flex-shrink:0;
+  transition:transform .3s;font-style:normal;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{
+  font-size:.875rem;line-height:1.9;color:var(--text-muted);
+  max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;
+}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:1.25rem;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--text);color:var(--cream-dark);
+  padding:4rem 3rem 2.5rem;
+}
+.footer-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem;
+  padding-bottom:3rem;border-bottom:1px solid rgba(245,237,227,.1);
+}
+.footer-logo-wrap .footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:300;letter-spacing:.3em;color:var(--cream);
+  display:block;margin-bottom:.75rem;
+}
+.footer-tagline{font-size:.8rem;opacity:.5;line-height:1.7;}
+.footer-col h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--brown-light);margin-bottom:1rem;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.footer-col a{
+  font-size:.8rem;color:rgba(245,237,227,.55);text-decoration:none;
+  transition:color .2s;
+}
+.footer-col a:hover{color:var(--cream);}
+.footer-bottom{
+  max-width:1100px;margin:.75rem auto 0;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.7rem;color:rgba(245,237,227,.3);flex-wrap:wrap;gap:.5rem;
+}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:1.25rem 1.5rem;}
+  nav.scrolled{padding:.875rem 1.5rem;}
+  .nav-links{display:none;}
+  .nav-menu-btn{display:block;}
+  .section-inner{padding:0 1.5rem;}
+  section{padding:5rem 0;}
+  .about-grid,.apply-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .cards-below{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr;}
+  .biz-row{grid-template-columns:1fr;gap:.75rem;}
+  .biz-num{display:none;}
+  .form-row-2{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
-<div class="app">
-<div class="navbar">
-  <div class="nav-brand">📒 <span>生活</span>黃頁</div>
-  <div class="nav-tabs">
-    <button class="nav-tab active" onclick="switchTab('A',this)">🔧 水電修繕</button>
-    <button class="nav-tab" onclick="switchTab('B',this)">🚗 外送接送</button>
-    <button class="nav-tab" onclick="switchTab('C',this)">🏡 居家相關</button>
-  </div>
-  <div class="nav-right">
-    <button class="btn-register" onclick="openModal()">＋ 刊登我的店家</button>
-  </div>
-</div>
 
-<div class="filter-bar">
-  <select id="country" onchange="updateCity()">
-    <option value="">🌐 選擇國家</option>
-    <option value="tw">🇹🇼 台灣</option>
-    <option value="jp">🇯🇵 日本</option>
-    <option value="us">🇺🇸 美國</option>
-  </select>
-  <span class="filter-sep">›</span>
-  <select id="city" onchange="updateDistrict()" disabled>
-    <option value="">選擇縣市</option>
-  </select>
-  <span class="filter-sep">›</span>
-  <select id="district" onchange="filterResults()" disabled>
-    <option value="">選擇行政區</option>
-  </select>
-</div>
+<!-- LOADER -->
+<div id="loader"><div id="loader-logo">COHER</div></div>
 
-<div class="content">
-  <div id="tab-A" class="tab-content active"></div>
-  <div id="tab-B" class="tab-content"></div>
-  <div id="tab-C" class="tab-content"></div>
-</div>
-</div>
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">COHER</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#option">Option</a></li>
+    <li><a href="#apply">Apply</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-menu-btn" onclick="toggleMobileMenu()">Menu</button>
+</nav>
 
-<!-- Modal -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
-<div class="modal" id="modalBox">
-  <div id="formView">
-    <div class="modal-header">
-      <div class="modal-title">📋 刊登申請</div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
-    </div>
-    <div class="form-group">
-      <label class="form-label">店家／業者名稱 <span>*</span></label>
-      <input class="form-input" type="text" placeholder="例：王師傅水電行">
-    </div>
-    <div class="form-group">
-      <label class="form-label">服務類別 <span>*</span></label>
-      <select class="form-select">
-        <option value="">請選擇</option>
-        <option>水電修繕</option>
-        <option>外送接送</option>
-        <option>居家相關</option>
-      </select>
-    </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">聯絡電話 <span>*</span></label>
-        <input class="form-input" type="tel" placeholder="0912-345-678">
-      </div>
-      <div class="form-group">
-        <label class="form-label">LINE ID</label>
-        <input class="form-input" type="text" placeholder="@example">
-      </div>
-    </div>
-    <div class="form-group">
-      <label class="form-label">地址 <span>*</span></label>
-      <input class="form-input" type="text" placeholder="縣市、行政區、街道">
-    </div>
-    <div class="form-group">
-      <label class="form-label">服務項目說明 <span>*</span></label>
-      <textarea class="form-textarea" placeholder="請描述您提供的服務內容..."></textarea>
-    </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">營業時間</label>
-        <input class="form-input" type="text" placeholder="09:00–18:00">
-      </div>
-      <div class="form-group">
-        <label class="form-label">社群連結</label>
-        <input class="form-input" type="text" placeholder="Facebook / IG 網址">
-      </div>
-    </div>
-    <div class="form-group">
-      <label class="form-check">
-        <input type="checkbox"> 標示為女性友善服務業者
-      </label>
-    </div>
-    <div class="form-divider">聯絡人資訊（內部審核用，不公開）</div>
-    <div class="form-row" style="margin-top:.75rem">
-      <div class="form-group">
-        <label class="form-label">聯絡人姓名 <span>*</span></label>
-        <input class="form-input" type="text" placeholder="真實姓名">
-      </div>
-      <div class="form-group">
-        <label class="form-label">電子信箱 <span>*</span></label>
-        <input class="form-input" type="email" placeholder="email@example.com">
-      </div>
-    </div>
-    <button class="btn-submit" onclick="submitForm()">送出申請</button>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
   </div>
-  <div id="successView" style="display:none">
-    <div class="success-msg">
-      <div class="success-icon">✅</div>
-      <div class="success-title">申請已送出！</div>
-      <div class="success-sub">我們將在 3–5 個工作天內完成審核，<br>並以電子信箱通知您刊登結果。</div>
-      <button class="btn-submit" style="margin-top:1.5rem;width:auto;padding:8px 24px;" onclick="closeModal()">關閉</button>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-en">COHER</span>
+    <span class="hero-tagline">Together · 生活服務黃頁</span>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
     </div>
   </div>
-</div>
-</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual"></div>
+      <div>
+        <span class="section-label">About COHER</span>
+        <h2 class="section-title">在地連結<br><em>真實服務</em></h2>
+        <p class="section-body">COHER 是一個以「女性友善」為核心理念的在地生活服務平台。我們相信，每一個生活需求背後，都應該有一個值得信賴的人來回應。無論是水電修繕、外送接送或居家相關服務，這裡是你找到安心業者的起點。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTION（原Rooms）— 輪播 -->
+<section id="option" class="carousel-section">
+  <div class="section-inner" style="margin-bottom:2rem;">
+    <span class="section-label">Service Directory</span>
+    <h2 class="section-title">服務選項<br><em>Option</em></h2>
+  </div>
+
+  <div class="carousel-wrap">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide"><span class="carousel-slide-text">水電修繕</span></div>
+      <div class="carousel-slide"><span class="carousel-slide-text">外送接送</span></div>
+      <div class="carousel-slide"><span class="carousel-slide-text">居家相關</span></div>
+    </div>
+    <button class="carousel-btn prev" onclick="moveCarousel(-1)">&#8592;</button>
+    <button class="carousel-btn next" onclick="moveCarousel(1)">&#8594;</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+
+  <div class="cards-below">
+    <div class="info-card">
+      <div class="info-card-label">Category A</div>
+      <div class="info-card-title">🔧 水電修繕</div>
+      <div class="info-card-body">水管漏水、電路配線、衛浴翻修、冷氣安裝等專業到府服務。</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Category B</div>
+      <div class="info-card-title">🚗 外送接送</div>
+      <div class="info-card-body">餐點外送、長輩接送、機場專車、學童接送等貼心移動服務。</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Category C</div>
+      <div class="info-card-title">🏡 居家相關</div>
+      <div class="info-card-body">居家清潔、園藝造景、室內裝潢、除蟲防水等全方位居家服務。</div>
+    </div>
+  </div>
+
+  <!-- 黃頁目錄 -->
+  <div class="section-inner" style="margin-top:4rem;">
+    <div class="dir-nav">
+      <button class="dir-tab active" onclick="switchDir('A',this)">水電修繕</button>
+      <button class="dir-tab" onclick="switchDir('B',this)">外送接送</button>
+      <button class="dir-tab" onclick="switchDir('C',this)">居家相關</button>
+    </div>
+    <div class="filter-row">
+      <select id="country" onchange="updateCity()"><option value="">國家</option><option value="tw">🇹🇼 台灣</option><option value="jp">🇯🇵 日本</option><option value="us">🇺🇸 美國</option></select>
+      <select id="city" onchange="updateDistrict()" disabled><option value="">縣市</option></select>
+      <select id="district" onchange="filterDir()" disabled><option value="">行政區</option></select>
+      <label class="friendly-filter"><input type="checkbox" id="ffCheck" onchange="toggleFF(this)"> 女性友善</label>
+    </div>
+    <div class="biz-grid" id="bizGrid"></div>
+    <div class="dir-footer">
+      <div class="dir-count" id="dirCount"></div>
+      <div class="pagination-sm" id="dirPager"></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY（原Sauna & Garden）-->
+<section id="apply">
+  <div class="section-inner">
+    <div class="apply-grid">
+      <div>
+        <span class="section-label">Join COHER</span>
+        <h2 class="section-title" style="color:var(--cream);">刊登申請<br><em style="color:var(--cream-dark);">Apply</em></h2>
+        <div id="apply-success">
+          <div class="success-big">✓</div>
+          <p style="font-size:.9rem;opacity:.7;">申請已收到！<br>我們將於 3–5 個工作天內審核並通知您。</p>
+        </div>
+        <form class="apply-form" id="applyForm" onsubmit="submitApply(event)">
+          <div class="form-field">
+            <label>店家／業者名稱 *</label>
+            <input type="text" placeholder="例：王師傅水電行" required>
+          </div>
+          <div class="form-field">
+            <label>服務類別 *</label>
+            <select required><option value="">請選擇</option><option>水電修繕</option><option>外送接送</option><option>居家相關</option></select>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field"><label>聯絡電話 *</label><input type="tel" placeholder="0912-345-678" required></div>
+            <div class="form-field"><label>LINE ID</label><input type="text" placeholder="@example"></div>
+          </div>
+          <div class="form-field"><label>地址 *</label><input type="text" placeholder="縣市、行政區、街道" required></div>
+          <div class="form-field"><label>服務說明 *</label><textarea placeholder="請描述您提供的服務內容..." required></textarea></div>
+          <div class="form-row-2">
+            <div class="form-field"><label>營業時間</label><input type="text" placeholder="09:00–18:00"></div>
+            <div class="form-field"><label>社群連結</label><input type="text" placeholder="Facebook / IG"></div>
+          </div>
+          <label class="form-check-label"><input type="checkbox"> 標示為女性友善服務業者</label>
+          <hr class="form-divider-line">
+          <div class="form-row-2">
+            <div class="form-field"><label>聯絡人姓名 *</label><input type="text" required></div>
+            <div class="form-field"><label>電子信箱 *</label><input type="email" required></div>
+          </div>
+          <button type="submit" class="btn-apply">送出申請 →</button>
+        </form>
+      </div>
+      <div class="apply-info">
+        <h3>刊登說明</h3>
+        <ul>
+          <li>申請完全免費，審核通過後即可刊登</li>
+          <li>審核時間約 3–5 個工作天</li>
+          <li>刊登資料可隨時申請更新或下架</li>
+          <li>女性友善標章需提供相關說明供審核</li>
+          <li>審核結果將以電子信箱通知</li>
+          <li>COHER 保留刊登審核之最終決定權</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <span class="section-label">常見問題</span>
+    <h2 class="section-title" style="margin-bottom:3rem;">FAQ</h2>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo-wrap">
+      <span class="footer-logo">COHER</span>
+      <p class="footer-tagline">Together · 生活服務黃頁<br>女性友善 · 在地連結</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#option">Option</a></li>
+        <li><a href="#apply">Apply</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">聯絡我們</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 COHER. All rights reserved.</span>
+    <span>Together · 生活服務黃頁</span>
+  </div>
+</footer>
 
 <script>
-const locationData={tw:{cities:{"台北市":["中正區","大同區","中山區","松山區","大安區","萬華區","信義區","士林區","北投區","內湖區","南港區","文山區"],"新北市":["板橋區","三重區","中和區","永和區","新莊區","新店區","樹林區","鶯歌區","淡水區"],"台中市":["中區","東區","南區","西區","北區","西屯區","南屯區","北屯區","豐原區","大里區"],"台南市":["中西區","東區","南區","北區","安平區","安南區","永康區","歸仁區"],"高雄市":["楠梓區","左營區","鼓山區","三民區","鹽埕區","苓雅區","前鎮區","小港區"]}},jp:{cities:{"東京都":["千代田区","中央区","港区","新宿区","渋谷区","世田谷区"],"大阪府":["北区","中央区","西区","天王寺区","浪速区"],"京都府":["上京区","中京区","下京区","東山区","伏見区"]}},us:{cities:{"California":["Los Angeles","San Francisco","San Diego","San Jose"],"New York":["Manhattan","Brooklyn","Queens","The Bronx"],"Texas":["Houston","Dallas","Austin","San Antonio"]}}};
+// LOADER
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('hide'),800);
+});
 
-const mockData={
+// NAV scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// HERO slideshow
+let heroIdx=0;
+const heroSlides=document.querySelectorAll('.hero-slide');
+setInterval(()=>{
+  heroSlides[heroIdx].classList.remove('active');
+  heroIdx=(heroIdx+1)%heroSlides.length;
+  heroSlides[heroIdx].classList.add('active');
+},4000);
+
+// CAROUSEL
+let carIdx=0;
+const carTrack=document.getElementById('carouselTrack');
+const carSlides=document.querySelectorAll('.carousel-slide');
+const dotsWrap=document.getElementById('carouselDots');
+carSlides.forEach((_,i)=>{
+  const d=document.createElement('button');
+  d.className='carousel-dot'+(i===0?' active':'');
+  d.onclick=()=>goCarousel(i);
+  dotsWrap.appendChild(d);
+});
+function goCarousel(i){
+  carIdx=i;
+  carTrack.style.transform=`translateX(-${carIdx*100}%)`;
+  document.querySelectorAll('.carousel-dot').forEach((d,j)=>d.classList.toggle('active',j===carIdx));
+}
+function moveCarousel(dir){
+  goCarousel((carIdx+dir+carSlides.length)%carSlides.length);
+}
+setInterval(()=>moveCarousel(1),5000);
+
+// LOCATION DATA
+const locationData={tw:{cities:{"台北市":["中正區","大同區","中山區","松山區","大安區","萬華區","信義區","士林區","北投區","內湖區","南港區","文山區"],"新北市":["板橋區","三重區","中和區","永和區","新莊區","新店區","樹林區","鶯歌區","淡水區"],"台中市":["中區","東區","南區","西區","北區","西屯區","南屯區","北屯區","豐原區","大里區"],"台南市":["中西區","東區","南區","北區","安平區","安南區","永康區","歸仁區"],"高雄市":["楠梓區","左營區","鼓山區","三民區","鹽埕區","苓雅區","前鎮區","小港區"]}},jp:{cities:{"東京都":["千代田区","中央区","港区","新宿区","渋谷区"],"大阪府":["北区","中央区","西区","天王寺区"]}},us:{cities:{"California":["Los Angeles","San Francisco","San Diego"],"New York":["Manhattan","Brooklyn","Queens"]}}};
+
+// BIZ DATA
+const bizData={
   A:[
-    {name:"王師傅水電行",logo:"🔧",cat:"水電修繕",phone:"02-2345-6789",addr:"台北市大安區復興南路一段",hours:"週一至週六 08:00–18:00",open:true,desc:"專業水管漏水、浴室翻修、電路配線、插座安裝，20年以上資歷，快速到府服務。",rating:4.8,reviews:127,line:"@wang_plumber",friendly:true},
-    {name:"台電師傅李建宏",logo:"⚡",cat:"電力工程",phone:"0912-345-678",addr:"新北市板橋區文化路二段",hours:"週一至週日 09:00–20:00",open:true,desc:"電力配線、漏電檢測、冷氣安裝、電燈更換，持有甲種電匠執照。",rating:4.6,reviews:89,line:"",friendly:false},
-    {name:"快修達人水電",logo:"🪛",cat:"水電修繕",phone:"0988-111-222",addr:"台中市西屯區文心路",hours:"週一至週五 08:30–17:30",open:false,desc:"緊急漏水搶修、馬桶更換、熱水器安裝，24小時緊急服務。",rating:4.5,reviews:54,line:"@quickfix",friendly:true},
-    {name:"新安管線工程",logo:"🚿",cat:"管線工程",phone:"04-2222-3333",addr:"台中市北區進化路",hours:"週一至週六 09:00–18:00",open:true,desc:"新建管線規劃、老屋管線更新、排水工程，提供現場免費估價。",rating:4.3,reviews:41,line:"",friendly:false},
-    {name:"捷修電器行",logo:"🔌",cat:"電器維修",phone:"07-333-4444",addr:"高雄市三民區九如一路",hours:"週二至週日 10:00–19:00",open:true,desc:"冷氣清洗、洗衣機維修、冰箱故障排除、小家電修繕。",rating:4.7,reviews:203,line:"@jetfix_kh",friendly:true},
-    {name:"南北水電工程行",logo:"🏗️",cat:"水電工程",phone:"06-555-6666",addr:"台南市永康區中正路",hours:"週一至週六 08:00–17:00",open:false,desc:"大型工程承包、社區管線維護、商辦電力配置，歡迎詢問報價。",rating:4.2,reviews:28,line:"",friendly:false},
-    {name:"阿明到府修繕",logo:"🪚",cat:"綜合修繕",phone:"0966-777-888",addr:"台北市士林區中山北路",hours:"每日 07:00–21:00",open:true,desc:"木工、水電、油漆一條龍服務，小工程也接，快速方便。",rating:4.9,reviews:312,line:"@aming_fix",friendly:true},
-    {name:"宏達水電工程",logo:"💧",cat:"水電修繕",phone:"02-8888-9999",addr:"新北市新莊區思源路",hours:"週一至週五 09:00–17:00",open:true,desc:"衛浴設備安裝、水龍頭更換、廚房排水疏通，10年以上施工經驗。",rating:4.4,reviews:67,line:"",friendly:false},
-    {name:"智慧家電安裝",logo:"📺",cat:"電器安裝",phone:"0933-000-111",addr:"台北市內湖區瑞光路",hours:"週二至週日 10:00–20:00",open:true,desc:"智慧家庭系統、監視器安裝、網路佈線、電視掛壁，專業到府服務。",rating:4.6,reviews:95,line:"@smarthome_tw",friendly:true},
-    {name:"全方位修繕達人",logo:"🛠️",cat:"綜合修繕",phone:"0977-222-333",addr:"高雄市左營區博愛路",hours:"週一至週六 09:00–18:00",open:false,desc:"門窗修繕、牆面填補、地板更換、各類小修小補，價格實惠。",rating:4.1,reviews:36,line:"",friendly:false},
-    {name:"永昇水電行",logo:"🔩",cat:"水電修繕",phone:"03-444-5555",addr:"桃園市中壢區中山路",hours:"週一至週六 08:00–17:30",open:true,desc:"工廠、住宅水電配線，弱電系統，消防設備配合，執照齊全。",rating:4.5,reviews:72,line:"@ys_electric",friendly:false},
-    {name:"好管家抓漏專家",logo:"🔍",cat:"抓漏防水",phone:"0922-666-777",addr:"台北市文山區木柵路",hours:"週一至週日 08:00–20:00",open:true,desc:"頂樓防水、壁癌處理、地下室滲水、浴室外牆抓漏，保固一年。",rating:4.7,reviews:158,line:"@leakfix",friendly:true},
+    {name:"王師傅水電行",logo:"🔧",cat:"水電修繕",phone:"02-2345-6789",addr:"台北市大安區",hours:"週一至週六 08:00–18:00",open:true,desc:"專業水管漏水、浴室翻修、電路配線，20年以上資歷。",rating:4.8,reviews:127,line:"@wang_plumber",friendly:true},
+    {name:"台電師傅李建宏",logo:"⚡",cat:"電力工程",phone:"0912-345-678",addr:"新北市板橋區",hours:"週一至週日 09:00–20:00",open:true,desc:"電力配線、漏電檢測、冷氣安裝，持有甲種電匠執照。",rating:4.6,reviews:89,line:"",friendly:false},
+    {name:"快修達人水電",logo:"🪛",cat:"水電修繕",phone:"0988-111-222",addr:"台中市西屯區",hours:"週一至週五 08:30–17:30",open:false,desc:"緊急漏水搶修、馬桶更換、熱水器安裝，24小時緊急服務。",rating:4.5,reviews:54,line:"@quickfix",friendly:true},
+    {name:"新安管線工程",logo:"🚿",cat:"管線工程",phone:"04-2222-3333",addr:"台中市北區",hours:"週一至週六 09:00–18:00",open:true,desc:"新建管線規劃、老屋管線更新、排水工程，免費估價。",rating:4.3,reviews:41,line:"",friendly:false},
+    {name:"捷修電器行",logo:"🔌",cat:"電器維修",phone:"07-333-4444",addr:"高雄市三民區",hours:"週二至週日 10:00–19:00",open:true,desc:"冷氣清洗、洗衣機維修、冰箱故障排除。",rating:4.7,reviews:203,line:"@jetfix_kh",friendly:true},
+    {name:"南北水電工程行",logo:"🏗️",cat:"水電工程",phone:"06-555-6666",addr:"台南市永康區",hours:"週一至週六 08:00–17:00",open:false,desc:"大型工程承包、社區管線維護、商辦電力配置。",rating:4.2,reviews:28,line:"",friendly:false},
+    {name:"阿明到府修繕",logo:"🪚",cat:"綜合修繕",phone:"0966-777-888",addr:"台北市士林區",hours:"每日 07:00–21:00",open:true,desc:"木工、水電、油漆一條龍服務，小工程也接。",rating:4.9,reviews:312,line:"@aming_fix",friendly:true},
+    {name:"宏達水電工程",logo:"💧",cat:"水電修繕",phone:"02-8888-9999",addr:"新北市新莊區",hours:"週一至週五 09:00–17:00",open:true,desc:"衛浴設備安裝、水龍頭更換、廚房排水疏通。",rating:4.4,reviews:67,line:"",friendly:false},
+    {name:"智慧家電安裝",logo:"📺",cat:"電器安裝",phone:"0933-000-111",addr:"台北市內湖區",hours:"週二至週日 10:00–20:00",open:true,desc:"智慧家庭、監視器安裝、網路佈線，專業到府。",rating:4.6,reviews:95,line:"@smarthome_tw",friendly:true},
+    {name:"全方位修繕達人",logo:"🛠️",cat:"綜合修繕",phone:"0977-222-333",addr:"高雄市左營區",hours:"週一至週六 09:00–18:00",open:false,desc:"門窗修繕、牆面填補、地板更換，價格實惠。",rating:4.1,reviews:36,line:"",friendly:false},
+    {name:"永昇水電行",logo:"🔩",cat:"水電修繕",phone:"03-444-5555",addr:"桃園市中壢區",hours:"週一至週六 08:00–17:30",open:true,desc:"工廠、住宅水電配線，弱電系統，執照齊全。",rating:4.5,reviews:72,line:"@ys_electric",friendly:false},
+    {name:"好管家抓漏專家",logo:"🔍",cat:"抓漏防水",phone:"0922-666-777",addr:"台北市文山區",hours:"週一至週日 08:00–20:00",open:true,desc:"頂樓防水、壁癌處理、浴室外牆抓漏，保固一年。",rating:4.7,reviews:158,line:"@leakfix",friendly:true},
   ],
   B:[
-    {name:"快樂外送小隊",logo:"🛵",cat:"餐點外送",phone:"0911-123-456",addr:"台北市中山區",hours:"每日 10:00–23:00",open:true,desc:"提供台北市各區餐點外送服務，合作餐廳超過200家，準時快速。",rating:4.6,reviews:441,line:"@happy_delivery",friendly:true},
-    {name:"愛心接送服務",logo:"🚌",cat:"長輩接送",phone:"02-7777-8888",addr:"台北市、新北市全區",hours:"週一至週五 07:00–19:00",open:true,desc:"專為長者、身障朋友提供醫院接送、日常出行，司機均受過照護訓練。",rating:4.9,reviews:283,line:"@care_transport",friendly:true},
-    {name:"校園接送專車",logo:"🏫",cat:"學童接送",phone:"0966-444-555",addr:"新北市板橋區、中和區",hours:"週一至週五 07:00–18:00",open:false,desc:"國小、幼兒園學童接送，固定司機、即時定位、家長APP追蹤。",rating:4.8,reviews:176,line:"",friendly:true},
-    {name:"全台生鮮配送",logo:"🥦",cat:"生鮮外送",phone:"0800-123-456",addr:"雙北地區",hours:"每日 06:00–14:00",open:true,desc:"每日清晨市場新鮮食材直送到府，有機蔬菜、肉品、海鮮均可訂購。",rating:4.5,reviews:329,line:"@fresh_tw",friendly:false},
-    {name:"機場商務接送",logo:"✈️",cat:"機場接送",phone:"0912-888-999",addr:"全台各地",hours:"每日 00:00–24:00",open:true,desc:"桃園、松山機場接送，商務轎車、豪華休旅車均可選，中英日語司機。",rating:4.7,reviews:512,line:"@airport_vip",friendly:false},
-    {name:"寵物外出接送",logo:"🐾",cat:"寵物接送",phone:"0933-567-890",addr:"台北市、新北市",hours:"週一至週六 09:00–18:00",open:false,desc:"寵物醫院、美容院接送，車內備有籠架固定，安全舒適無異味。",rating:4.6,reviews:94,line:"@pet_taxi",friendly:true},
-    {name:"藥品食品快遞",logo:"💊",cat:"藥品外送",phone:"0988-234-567",addr:"台中市各區",hours:"每日 09:00–21:00",open:true,desc:"藥局處方藥、保健食品、醫療耗材快速配送，最快1小時到府。",rating:4.4,reviews:187,line:"@medi_express",friendly:true},
-    {name:"搬家小幫手",logo:"📦",cat:"小型搬運",phone:"0977-345-678",addr:"高雄市各區",hours:"每日 08:00–20:00",open:true,desc:"小型搬遷、單件搬運、重物代搬，兩人小組，保護包裝一應俱全。",rating:4.3,reviews:63,line:"",friendly:false},
-    {name:"夜貓外送站",logo:"🌙",cat:"深夜外送",phone:"0922-456-789",addr:"台北市信義區、大安區",hours:"每日 22:00–06:00",open:true,desc:"深夜、凌晨時段外送服務，超商代購、宵夜外送、急件送達。",rating:4.2,reviews:229,line:"@nightcat",friendly:false},
-    {name:"老人日照接送",logo:"👴",cat:"長輩接送",phone:"02-6666-7777",addr:"台南市各區",hours:"週一至週五 07:30–17:30",open:false,desc:"日照中心、復健診所定期接送，輪椅可上車，家屬可即時追蹤。",rating:4.8,reviews:141,line:"@senior_ride",friendly:true},
-    {name:"跨縣市包車服務",logo:"🚐",cat:"包車旅遊",phone:"0955-678-901",addr:"全台",hours:"每日 00:00–24:00",open:true,desc:"婚喪喜慶、公司旅遊、家族出遊，8人座、15人座均可，司機兼導覽。",rating:4.6,reviews:287,line:"@charter_bus",friendly:false},
-    {name:"急件同城快遞",logo:"📮",cat:"同城快遞",phone:"0944-789-012",addr:"台北市全區",hours:"每日 09:00–21:00",open:true,desc:"文件、小包裹當日送達，B2B企業服務，可簽收回單，月結優惠。",rating:4.5,reviews:398,line:"@fast_courier",friendly:false},
+    {name:"快樂外送小隊",logo:"🛵",cat:"餐點外送",phone:"0911-123-456",addr:"台北市中山區",hours:"每日 10:00–23:00",open:true,desc:"台北市各區餐點外送，合作餐廳超過200家。",rating:4.6,reviews:441,line:"@happy_delivery",friendly:true},
+    {name:"愛心接送服務",logo:"🚌",cat:"長輩接送",phone:"02-7777-8888",addr:"台北市、新北市",hours:"週一至週五 07:00–19:00",open:true,desc:"專為長者、身障朋友提供醫院接送，司機受過照護訓練。",rating:4.9,reviews:283,line:"@care_transport",friendly:true},
+    {name:"校園接送專車",logo:"🏫",cat:"學童接送",phone:"0966-444-555",addr:"新北市板橋區",hours:"週一至週五 07:00–18:00",open:false,desc:"國小、幼兒園學童接送，固定司機、即時定位。",rating:4.8,reviews:176,line:"",friendly:true},
+    {name:"全台生鮮配送",logo:"🥦",cat:"生鮮外送",phone:"0800-123-456",addr:"雙北地區",hours:"每日 06:00–14:00",open:true,desc:"每日清晨市場新鮮食材直送到府。",rating:4.5,reviews:329,line:"@fresh_tw",friendly:false},
+    {name:"機場商務接送",logo:"✈️",cat:"機場接送",phone:"0912-888-999",addr:"全台各地",hours:"每日 00:00–24:00",open:true,desc:"桃園、松山機場接送，中英日語司機。",rating:4.7,reviews:512,line:"@airport_vip",friendly:false},
+    {name:"寵物外出接送",logo:"🐾",cat:"寵物接送",phone:"0933-567-890",addr:"台北市、新北市",hours:"週一至週六 09:00–18:00",open:false,desc:"寵物醫院、美容院接送，安全舒適無異味。",rating:4.6,reviews:94,line:"@pet_taxi",friendly:true},
+    {name:"藥品食品快遞",logo:"💊",cat:"藥品外送",phone:"0988-234-567",addr:"台中市各區",hours:"每日 09:00–21:00",open:true,desc:"藥局處方藥、保健食品快速配送，最快1小時到府。",rating:4.4,reviews:187,line:"@medi_express",friendly:true},
+    {name:"搬家小幫手",logo:"📦",cat:"小型搬運",phone:"0977-345-678",addr:"高雄市各區",hours:"每日 08:00–20:00",open:true,desc:"小型搬遷、單件搬運，兩人小組，保護包裝。",rating:4.3,reviews:63,line:"",friendly:false},
+    {name:"夜貓外送站",logo:"🌙",cat:"深夜外送",phone:"0922-456-789",addr:"台北市信義區",hours:"每日 22:00–06:00",open:true,desc:"深夜、凌晨外送服務，超商代購、宵夜外送。",rating:4.2,reviews:229,line:"@nightcat",friendly:false},
+    {name:"老人日照接送",logo:"👴",cat:"長輩接送",phone:"02-6666-7777",addr:"台南市各區",hours:"週一至週五 07:30–17:30",open:false,desc:"日照中心、復健診所定期接送，輪椅可上車。",rating:4.8,reviews:141,line:"@senior_ride",friendly:true},
+    {name:"跨縣市包車服務",logo:"🚐",cat:"包車旅遊",phone:"0955-678-901",addr:"全台",hours:"每日 00:00–24:00",open:true,desc:"婚喪喜慶、公司旅遊，8人座、15人座均可。",rating:4.6,reviews:287,line:"@charter_bus",friendly:false},
+    {name:"急件同城快遞",logo:"📮",cat:"同城快遞",phone:"0944-789-012",addr:"台北市全區",hours:"每日 09:00–21:00",open:true,desc:"文件、小包裹當日送達，可簽收回單。",rating:4.5,reviews:398,line:"@fast_courier",friendly:false},
   ],
   C:[
-    {name:"居家清潔達人",logo:"🧹",cat:"居家清潔",phone:"0912-111-222",addr:"台北市全區",hours:"週一至週六 09:00–18:00",open:true,desc:"住家定期清潔、新房入住大掃除、裝潢後清潔，使用環保無毒清潔劑。",rating:4.8,reviews:534,line:"@clean_master",friendly:true},
-    {name:"綠葉園藝造景",logo:"🌿",cat:"園藝造景",phone:"02-2345-1111",addr:"新北市各區",hours:"週二至週日 08:00–17:00",open:true,desc:"陽台造景、庭院設計、植栽定期修剪、花圃維護，提供免費諮詢。",rating:4.6,reviews:112,line:"@green_garden",friendly:false},
-    {name:"美好家飾設計",logo:"🛋️",cat:"室內裝潢",phone:"0966-333-444",addr:"台中市各區",hours:"週一至週六 10:00–19:00",open:false,desc:"輕裝潢、壁紙更換、窗簾訂製、系統家具規劃，免費丈量報價。",rating:4.5,reviews:89,line:"@nice_design",friendly:true},
-    {name:"平安鎖業安全",logo:"🔐",cat:"鎖匠服務",phone:"0988-555-666",addr:"高雄市各區",hours:"每日 00:00–24:00",open:true,desc:"開鎖、換鎖、保險箱開啟、大門電子鎖安裝，24小時緊急到府。",rating:4.7,reviews:276,line:"@safe_lock",friendly:false},
-    {name:"蟲蟲退散除蟲",logo:"🪳",cat:"病蟲防治",phone:"0933-777-888",addr:"台北市、新北市",hours:"週一至週六 09:00–18:00",open:true,desc:"蟑螂、老鼠、螞蟻、白蟻、跳蚤處理，使用環保藥劑，施工後保固。",rating:4.4,reviews:198,line:"@pest_out",friendly:true},
-    {name:"到府家電清洗",logo:"🫧",cat:"家電清洗",phone:"0977-888-999",addr:"台南市各區",hours:"週二至週日 09:00–17:00",open:false,desc:"冷氣深度清洗、洗衣機槽清潔、冰箱除霉，專業設備還原如新。",rating:4.6,reviews:143,line:"@appliance_clean",friendly:false},
-    {name:"輕鬆搬家公司",logo:"🏠",cat:"搬家服務",phone:"0922-000-111",addr:"全台",hours:"每日 07:00–20:00",open:true,desc:"住家搬遷、企業遷址、鋼琴重物搬運，專業包裝零損壞，含組裝服務。",rating:4.5,reviews:367,line:"@easy_move",friendly:false},
-    {name:"好眠床墊清潔",logo:"🛏️",cat:"床墊清潔",phone:"0955-111-222",addr:"台北市各區",hours:"週一至週六 10:00–18:00",open:true,desc:"專業床墊除塵蟎、深層殺菌、羽絨被清洗，改善過敏，讓您好眠。",rating:4.7,reviews:221,line:"@sleep_clean",friendly:true},
-    {name:"浴廁翻新工程",logo:"🚽",cat:"浴廁翻新",phone:"04-1111-2222",addr:"台中市各區",hours:"週一至週六 08:00–17:00",open:false,desc:"浴室磁磚翻新、馬桶、浴缸更換，局部翻修不需大動工，3天完工。",rating:4.3,reviews:55,line:"",friendly:false},
-    {name:"智能安防監控",logo:"📷",cat:"監視器安裝",phone:"0944-333-444",addr:"雙北地區",hours:"週一至週六 09:00–18:00",open:true,desc:"家用監視器、門禁系統、智能門鈴安裝，遠端手機即時查看，施工保固一年。",rating:4.6,reviews:309,line:"@smart_security",friendly:false},
-    {name:"防水隔熱工程",logo:"☂️",cat:"防水工程",phone:"0911-444-555",addr:"高雄市各區",hours:"週一至週六 08:00–17:00",open:true,desc:"屋頂防水、外牆隔熱漆、地下室防潮，施工品質保固三年，免費估價。",rating:4.4,reviews:88,line:"@waterproof_tw",friendly:false},
-    {name:"細心寵物到府",logo:"🐶",cat:"寵物服務",phone:"0966-555-666",addr:"台北市文山區、大安區",hours:"每日 09:00–20:00",open:true,desc:"到府寵物餵食、陪伴散步、洗澡美容，愛心照顧您的毛小孩。",rating:4.9,reviews:174,line:"@pet_care_home",friendly:true},
+    {name:"居家清潔達人",logo:"🧹",cat:"居家清潔",phone:"0912-111-222",addr:"台北市全區",hours:"週一至週六 09:00–18:00",open:true,desc:"住家定期清潔、新房大掃除，使用環保清潔劑。",rating:4.8,reviews:534,line:"@clean_master",friendly:true},
+    {name:"綠葉園藝造景",logo:"🌿",cat:"園藝造景",phone:"02-2345-1111",addr:"新北市各區",hours:"週二至週日 08:00–17:00",open:true,desc:"陽台造景、庭院設計、植栽定期修剪。",rating:4.6,reviews:112,line:"@green_garden",friendly:false},
+    {name:"美好家飾設計",logo:"🛋️",cat:"室內裝潢",phone:"0966-333-444",addr:"台中市各區",hours:"週一至週六 10:00–19:00",open:false,desc:"輕裝潢、壁紙更換、窗簾訂製，免費丈量報價。",rating:4.5,reviews:89,line:"@nice_design",friendly:true},
+    {name:"平安鎖業安全",logo:"🔐",cat:"鎖匠服務",phone:"0988-555-666",addr:"高雄市各區",hours:"每日 00:00–24:00",open:true,desc:"開鎖、換鎖、電子鎖安裝，24小時緊急到府。",rating:4.7,reviews:276,line:"@safe_lock",friendly:false},
+    {name:"蟲蟲退散除蟲",logo:"🪳",cat:"病蟲防治",phone:"0933-777-888",addr:"台北市、新北市",hours:"週一至週六 09:00–18:00",open:true,desc:"蟑螂、老鼠、白蟻處理，環保藥劑，施工保固。",rating:4.4,reviews:198,line:"@pest_out",friendly:true},
+    {name:"到府家電清洗",logo:"🫧",cat:"家電清洗",phone:"0977-888-999",addr:"台南市各區",hours:"週二至週日 09:00–17:00",open:false,desc:"冷氣深度清洗、洗衣機槽清潔，還原如新。",rating:4.6,reviews:143,line:"@appliance_clean",friendly:false},
+    {name:"輕鬆搬家公司",logo:"🏠",cat:"搬家服務",phone:"0922-000-111",addr:"全台",hours:"每日 07:00–20:00",open:true,desc:"住家搬遷、企業遷址，專業包裝零損壞。",rating:4.5,reviews:367,line:"@easy_move",friendly:false},
+    {name:"好眠床墊清潔",logo:"🛏️",cat:"床墊清潔",phone:"0955-111-222",addr:"台北市各區",hours:"週一至週六 10:00–18:00",open:true,desc:"床墊除塵蟎、深層殺菌，改善過敏讓您好眠。",rating:4.7,reviews:221,line:"@sleep_clean",friendly:true},
+    {name:"浴廁翻新工程",logo:"🚽",cat:"浴廁翻新",phone:"04-1111-2222",addr:"台中市各區",hours:"週一至週六 08:00–17:00",open:false,desc:"浴室磁磚翻新、馬桶更換，3天完工。",rating:4.3,reviews:55,line:"",friendly:false},
+    {name:"智能安防監控",logo:"📷",cat:"監視器安裝",phone:"0944-333-444",addr:"雙北地區",hours:"週一至週六 09:00–18:00",open:true,desc:"家用監視器、門禁系統，遠端手機即時查看。",rating:4.6,reviews:309,line:"@smart_security",friendly:false},
+    {name:"防水隔熱工程",logo:"☂️",cat:"防水工程",phone:"0911-444-555",addr:"高雄市各區",hours:"週一至週六 08:00–17:00",open:true,desc:"屋頂防水、外牆隔熱漆，保固三年，免費估價。",rating:4.4,reviews:88,line:"@waterproof_tw",friendly:false},
+    {name:"細心寵物到府",logo:"🐶",cat:"寵物服務",phone:"0966-555-666",addr:"台北市文山區",hours:"每日 09:00–20:00",open:true,desc:"到府寵物餵食、陪伴散步、洗澡美容。",rating:4.9,reviews:174,line:"@pet_care_home",friendly:true},
   ]
 };
 
-let currentTab='A',currentPage=1,showFriendlyOnly=false;
-const PER_PAGE=10;
+// DIRECTORY
+let curTab='A',curPage=1,showFF=false;
+const PER=10;
 
-function renderStars(r){
+function stars(r){
   let s='';
-  for(let i=1;i<=5;i++) s+=`<span class="${i<=Math.round(r)?'star-filled':'star-empty'}">★</span>`;
+  for(let i=1;i<=5;i++) s+=`<span class="${i<=Math.round(r)?'':'star-gray'}">★</span>`;
   return s;
 }
 
-function renderTab(tab){
-  let data=mockData[tab];
-  if(showFriendlyOnly) data=data.filter(d=>d.friendly);
+function renderDir(){
+  let data=bizData[curTab];
+  if(showFF) data=data.filter(d=>d.friendly);
   const total=data.length;
-  const totalPages=Math.ceil(total/PER_PAGE);
-  if(currentPage>totalPages) currentPage=1;
-  const start=(currentPage-1)*PER_PAGE,end=start+PER_PAGE;
-  const paged=data.slice(start,end);
-  let html=`<div class="results-header">
-    <div class="results-count">共 <b>${total}</b> 筆結果，第 ${currentPage}/${totalPages} 頁</div>
-    <label class="friendly-badge-filter"><input type="checkbox" onchange="toggleFriendly(this)" ${showFriendlyOnly?'checked':''}> 只顯示女性友善</label>
-  </div><div class="card-list">`;
-  paged.forEach(d=>{
-    html+=`<div class="biz-card">
-      <div class="biz-logo">${d.logo}</div>
-      <div class="biz-main">
-        <div class="biz-top">
-          <div>
-            <div class="biz-name">${d.name}</div>
-            <div class="badges"><span class="badge badge-cat">${d.cat}</span>${d.friendly?'<span class="badge badge-friendly">女性友善</span>':''}</div>
+  const totalPages=Math.ceil(total/PER)||1;
+  if(curPage>totalPages) curPage=1;
+  const paged=data.slice((curPage-1)*PER, curPage*PER);
+  let html='';
+  paged.forEach((d,i)=>{
+    html+=`<div class="biz-row">
+      <div class="biz-num">${String((curPage-1)*PER+i+1).padStart(2,'0')}</div>
+      <div class="biz-info">
+        <div class="biz-logo-sm">${d.logo}</div>
+        <div class="biz-text">
+          <div class="biz-name-sm">${d.name}</div>
+          <div class="biz-tags">
+            <span class="tag-sm">${d.cat}</span>
+            ${d.friendly?'<span class="tag-sm tag-friendly">女性友善</span>':''}
           </div>
-          <div class="stars">${renderStars(d.rating)}<span class="star-count">${d.rating} (${d.reviews})</span></div>
-        </div>
-        <div class="biz-desc">${d.desc}</div>
-        <div class="biz-meta">
-          <span class="meta-item">📍 ${d.addr}</span>
-          <span class="meta-item"><span class="meta-dot ${d.open?'':'closed'}"></span>${d.open?'營業中':'休息中'} · ${d.hours}</span>
+          <div class="biz-desc-sm">${d.desc}</div>
+          <div class="biz-meta-row">
+            <span class="meta-sm">📍 ${d.addr}</span>
+            <span class="meta-sm"><span class="open-dot ${d.open?'':'closed'}"></span>${d.open?'營業中':'休息中'}</span>
+            <span class="meta-sm stars-sm">${stars(d.rating)} ${d.rating}</span>
+          </div>
         </div>
       </div>
-      <div class="biz-actions">
-        <button class="btn-call" onclick="alert('撥打：${d.phone}')">📞 ${d.phone}</button>
-        ${d.line?`<button class="btn-line">LINE ${d.line}</button>`:''}
+      <div class="biz-actions-sm">
+        <button class="btn-sm" onclick="alert('撥打：${d.phone}')">📞 ${d.phone}</button>
+        ${d.line?`<button class="btn-sm btn-line-sm">LINE ${d.line}</button>`:''}
       </div>
     </div>`;
   });
-  html+='</div>';
-  if(totalPages>1){
-    html+='<div class="pagination">';
-    html+=`<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
-    for(let i=1;i<=totalPages;i++) html+=`<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
-    html+=`<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>›</button>`;
-    html+='</div>';
-  }
-  document.getElementById('tab-'+tab).innerHTML=html;
+  document.getElementById('bizGrid').innerHTML=html;
+  document.getElementById('dirCount').textContent=`共 ${total} 筆，第 ${curPage}/${totalPages} 頁`;
+  let pg='';
+  pg+=`<button class="pg-btn" onclick="goPage(${curPage-1})" ${curPage===1?'disabled':''}>‹</button>`;
+  for(let i=1;i<=totalPages;i++) pg+=`<button class="pg-btn ${i===curPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+  pg+=`<button class="pg-btn" onclick="goPage(${curPage+1})" ${curPage===totalPages?'disabled':''}>›</button>`;
+  document.getElementById('dirPager').innerHTML=pg;
 }
 
-function switchTab(id,el){
-  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+function switchDir(id,el){
+  document.querySelectorAll('.dir-tab').forEach(t=>t.classList.remove('active'));
   el.classList.add('active');
-  document.getElementById('tab-'+id).classList.add('active');
-  currentTab=id;currentPage=1;renderTab(id);
+  curTab=id;curPage=1;renderDir();
 }
-
-function goPage(p){
-  currentPage=p;renderTab(currentTab);
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function toggleFriendly(cb){showFriendlyOnly=cb.checked;currentPage=1;renderTab(currentTab);}
-function filterResults(){currentPage=1;renderTab(currentTab);}
+function goPage(p){curPage=p;renderDir();document.getElementById('option').scrollIntoView({behavior:'smooth',block:'start'});}
+function toggleFF(cb){showFF=cb.checked;curPage=1;renderDir();}
+function filterDir(){curPage=1;renderDir();}
 
 function updateCity(){
-  const country=document.getElementById('country').value;
-  const citySelect=document.getElementById('city');
-  const districtSelect=document.getElementById('district');
-  citySelect.innerHTML='<option value="">選擇縣市</option>';
-  districtSelect.innerHTML='<option value="">選擇行政區</option>';
-  districtSelect.disabled=true;
-  if(!country){citySelect.disabled=true;return;}
-  citySelect.disabled=false;
-  Object.keys(locationData[country].cities).forEach(c=>{
-    const o=document.createElement('option');o.value=c;o.textContent=c;citySelect.appendChild(o);
-  });
+  const c=document.getElementById('country').value;
+  const cs=document.getElementById('city');
+  const ds=document.getElementById('district');
+  cs.innerHTML='<option value="">縣市</option>';
+  ds.innerHTML='<option value="">行政區</option>';
+  ds.disabled=true;
+  if(!c){cs.disabled=true;return;}
+  cs.disabled=false;
+  Object.keys(locationData[c].cities).forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;cs.appendChild(o);});
 }
-
 function updateDistrict(){
-  const country=document.getElementById('country').value;
+  const c=document.getElementById('country').value;
   const city=document.getElementById('city').value;
-  const districtSelect=document.getElementById('district');
-  districtSelect.innerHTML='<option value="">選擇行政區</option>';
-  if(!city){districtSelect.disabled=true;return;}
-  districtSelect.disabled=false;
-  (locationData[country].cities[city]||[]).forEach(d=>{
-    const o=document.createElement('option');o.value=d;o.textContent=d;districtSelect.appendChild(o);
-  });
+  const ds=document.getElementById('district');
+  ds.innerHTML='<option value="">行政區</option>';
+  if(!city){ds.disabled=true;return;}
+  ds.disabled=false;
+  (locationData[c].cities[city]||[]).forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;ds.appendChild(o);});
 }
 
-function openModal(){
-  document.getElementById('modalOverlay').classList.add('open');
-  document.getElementById('formView').style.display='block';
-  document.getElementById('successView').style.display='none';
-}
-function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
-function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
-function submitForm(){
-  document.getElementById('formView').style.display='none';
-  document.getElementById('successView').style.display='block';
+// FAQ
+const faqs=[
+  {q:"如何刊登我的店家？",a:"請點選上方「Apply」前往刊登申請頁面，填寫完整資料後送出，我們將在 3–5 個工作天內完成審核。"},
+  {q:"刊登需要費用嗎？",a:"目前刊登完全免費，審核通過後即可在平台上顯示您的店家資訊。"},
+  {q:"什麼是「女性友善」標章？",a:"女性友善標章代表該業者提供對女性安全、友善、尊重的服務環境。申請時請提供相關說明，由我們審核後標示。"},
+  {q:"刊登資料可以更新嗎？",a:"可以，刊登後如需更新資料（電話、地址、服務說明等），請透過聯絡頁面提出申請。"},
+  {q:"如何舉報不適當的業者？",a:"如發現刊登資訊有誤或有不當行為，請透過聯絡頁面向我們反映，我們將盡快處理。"},
+  {q:"支援哪些地區？",a:"目前主要支援台灣全區，未來將陸續擴展至海外。刊登時請選擇正確的地區資訊。"},
+];
+const faqList=document.getElementById('faqList');
+faqs.forEach((f,i)=>{
+  const item=document.createElement('div');item.className='faq-item';
+  item.innerHTML=`<div class="faq-q" onclick="toggleFaq(${i})"><span>${f.q}</span><em class="faq-icon">+</em></div><div class="faq-a">${f.a}</div>`;
+  faqList.appendChild(item);
+});
+function toggleFaq(i){
+  document.querySelectorAll('.faq-item').forEach((el,j)=>el.classList.toggle('open',j===i&&!el.classList.contains('open')));
 }
 
-renderTab('A');
+// APPLY
+function submitApply(e){
+  e.preventDefault();
+  document.getElementById('applyForm').style.display='none';
+  document.getElementById('apply-success').style.display='block';
+}
+
+// MOBILE MENU
+function toggleMobileMenu(){
+  const links=document.querySelector('.nav-links');
+  if(links.style.display==='flex'){links.style.display='none';}
+  else{links.style.cssText='display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:rgba(122,74,39,.97);padding:2rem;gap:1.5rem;';}
+}
+
+renderDir();
 </script>
 </body>
 </html>
